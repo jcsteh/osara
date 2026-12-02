@@ -11,10 +11,10 @@ msgstr ""
 "Project-Id-Version: osara\n"
 "Language-Team: Norwegian Bokmal\n"
 "Language: nb_NO\n"
-"PO-Revision-Date: 2026-11-01 22:13\n"
+"PO-Revision-Date: 2026-12-02 15:11\n"
 
 msgid "REAPER will now exit. Please restart REAPER to apply the changes."
-msgstr ""
+msgstr "REAPER vil nå avslutte. Start om REAPER for å bruke endringene."
 
 msgid "Restart REAPER"
 msgstr "Start REAPER på nytt"
@@ -87,7 +87,7 @@ msgid "Error writing configuration changes."
 msgstr "Feil ved skriving av konfigurasjonsendringer."
 
 msgid "REAPER preferences adjusted."
-msgstr ""
+msgstr "REAPER innstillinger justert."
 
 msgid "volume"
 msgstr "volum"
@@ -300,62 +300,62 @@ msgid "{} tab"
 msgstr "{} fane"
 
 msgid "Unable to read your REAPER key map."
-msgstr ""
+msgstr "Kan ikke lese REAPER tastaturkart."
 
 msgid "Unable to read the OSARA key map"
-msgstr ""
+msgstr "Kan ikke lese OSARA tastaturkart"
 
 msgid "Unable to install the OSARA key map."
-msgstr ""
+msgstr "Kan ikke installere OSARA tastaturkart."
 
 #. Shown for a key in the Merge OSARA Key map dialog when
 #. REAPER's default mapping for that key has been disabled.
 msgid "Disabled default"
-msgstr ""
+msgstr "Deaktivert standard"
 
 msgid "Unable to write the merged key map."
-msgstr ""
+msgstr "Kan ikke skrive det flettede tastaturkartet."
 
 msgid "Unable to replace your REAPER key map."
-msgstr ""
+msgstr "Kan ikke erstatte REAPER tastaturkart."
 
 #. Shown after merging the OSARA key map. {} is the number of
 #. new key bindings. For example: "3 key bindings added."
 msgid "{} key binding added."
 msgid_plural "{} key bindings added."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} tastatursnarvei lagt til."
+msgstr[1] "{} tastatursnarveier lagt til."
 
 #. Shown after merging the OSARA key map. {} is the number of
 #. conflicting bindings overridden with OSARA's bindings. For example: 
 #. "1 conflicting binding overridden."
 msgid "{} conflicting binding overridden."
 msgid_plural "{} conflicting bindings overridden."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} motstridende snarvei overstyrt."
+msgstr[1] "{} motstridende snarveier overstyrt."
 
 #. A column header in the Merge OSARA Key Map dialog
 #. indicating the keyboard shortcut for a conflicting binding.
 msgid "Key"
-msgstr ""
+msgstr "Tast"
 
 #. A column header in the Merge OSARA Key Map dialog
 #. indicating the action assigned to a key in the OSARA key map.
 msgid "OSARA"
-msgstr ""
+msgstr "OSARA"
 
 #. A column header in the Merge OSARA Key Map dialog
 #. indicating the action assigned to a key in the user's current key map.
 msgid "Yours"
-msgstr ""
+msgstr "Din"
 
 #. A column header in the Merge OSARA Key Map dialog
 #. indicating whether the OSARA binding will replace the user's binding.
 msgid "Use OSARA"
-msgstr ""
+msgstr "Bruk OSARA"
 
 msgid "No"
-msgstr ""
+msgstr "Nei"
 
 #. Shown before merging the OSARA key map when there are no key
 #. binding conflicts. {} is the number of new key bindings. For example: "No
@@ -363,25 +363,25 @@ msgstr ""
 #. to merge the OSARA key map?"
 msgid "No key binding conflicts were found. {} key binding will be added. Do you want to merge the OSARA key map?"
 msgid_plural "No key binding conflicts were found. {} key bindings will be added. Do you want to merge the OSARA key map?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ingen konflikter funnet i tastatursnarveier. {} snarvei legges til. Vil du flette med OSARA tastaturkart?"
+msgstr[1] "Ingen konflikter funnet i tastatursnarveier. {} snarveier legges til. Vil du flette med OSARA tastaturkart?"
 
 msgid "Merge OSARA Key Map"
-msgstr ""
+msgstr "Flette OSARA tastaturkart"
 
 #. Shown when REAPER does not have a key map file yet. This asks
 #. whether the user wants to install OSARA's key map as a new key map.
 msgid "Your REAPER key map does not exist yet. Do you want to install the OSARA key map?"
-msgstr ""
+msgstr "Ditt REAPER tastaturkart finnes ikke ennå. Vil du installere OSARA tastaturkart?"
 
 msgid "Install OSARA Key Map"
-msgstr ""
+msgstr "Installer OSARA tastaturkart"
 
 msgid "The OSARA key map was installed."
-msgstr ""
+msgstr "OSARA tastaturkart installert."
 
 msgid "Your key map already includes all OSARA key map changes."
-msgstr ""
+msgstr "Ditt tastaturkart inneholder allerede OSARA-endringene."
 
 #. The name of a musical note.
 msgid "c"
@@ -1092,7 +1092,7 @@ msgstr "av"
 #. Reported in the Parameters dialog after the value of a
 #. parameter which is controlled by an automation envelope.
 msgid "automated"
-msgstr ""
+msgstr "automatisert"
 
 msgid "Unrestrict minimum"
 msgstr "Ikke begrens minimum"
@@ -1107,15 +1107,15 @@ msgid "Restrict maximum to current value"
 msgstr "Begrense maksimum til gjeldende verdi"
 
 msgid "Channel lists must contain positive numbers separated by spaces."
-msgstr ""
+msgstr "Kanallister må inneholde positive tall adskilt med mellomrom."
 
 msgid "Channels must be from 1 through 128."
-msgstr ""
+msgstr "Kanaler må være fra 1 til 128."
 
 #. An error reported when the channels mapped to an an FX
 #. input or output could not be set.
 msgid "Could not set the channels."
-msgstr ""
+msgstr "Kunne ikke angi kanalene."
 
 msgid "low shelf"
 msgstr "lavhylle"
@@ -1165,32 +1165,32 @@ msgstr "Bånd {} type"
 #. A category in the FX Parameters dialog containing input pin
 #. mappings.
 msgid "Inputs"
-msgstr ""
+msgstr "Innganger"
 
 #. The name of an unnamed input pin in the FX Parameters dialog.
 #. {} will be replaced with the pin number.
 msgid "Input {}"
-msgstr ""
+msgstr "Inngang {}"
 
 #. A parameter in the FX Parameters dialog which configures the
 #. track channels from which an input pin receives. {} is the pin name.
 msgid "{} receives from track channels"
-msgstr ""
+msgstr "{} mottak fra sporkanaler"
 
 #. A category in the FX Parameters dialog containing output pin
 #. mappings.
 msgid "Outputs"
-msgstr ""
+msgstr "Utganger"
 
 #. The name of an unnamed output pin in the FX Parameters dialog.
 #. {} will be replaced with the pin number.
 msgid "Output {}"
-msgstr ""
+msgstr "Utgang {}"
 
 #. A parameter in the FX Parameters dialog which configures the
 #. track channels to which an output pin is sent. {} is the pin name.
 msgid "{} sends to track channels"
-msgstr ""
+msgstr "{} sends til sporkanaler"
 
 msgid "FX Parameters"
 msgstr "FX-parametre"
@@ -1250,13 +1250,13 @@ msgid "post-fx"
 msgstr "post-fx"
 
 msgid "sends"
-msgstr ""
+msgstr "sends"
 
 msgid "receives"
-msgstr ""
+msgstr "mottak"
 
 msgid "hardware outputs"
-msgstr ""
+msgstr "maskinvareutganger"
 
 msgid "mute"
 msgstr "demp"
@@ -1650,7 +1650,7 @@ msgstr "VCA pre-FX følger"
 #. The decimal point symbol.
 msgctxt "decimal"
 msgid "."
-msgstr ""
+msgstr ","
 
 msgid "grid whole"
 msgstr "rutenett hel"
@@ -1893,11 +1893,11 @@ msgstr "sluttforskyvning {} MS"
 
 #. A shape for an item fade.
 msgid "slight convex"
-msgstr ""
+msgstr "litt konveks"
 
 #. A shape for an item fade.
 msgid "slight concave"
-msgstr ""
+msgstr "litt konkav"
 
 #. A shape for an item fade.
 msgid "sharp convex"
