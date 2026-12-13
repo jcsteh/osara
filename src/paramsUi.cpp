@@ -440,6 +440,86 @@ class ParamsDialog {
 		EnableWindow(control, enable);
 	}
 
+	bool isTreeItemExpanded(HTREEITEM item) {
+		TVITEM itemInfo{};
+		itemInfo.mask = TVIF_STATE;
+		itemInfo.stateMask = TVIS_EXPANDED;
+		itemInfo.hItem = item;
+		TreeView_GetItem(this->paramTree, &itemInfo);
+		return itemInfo.state & TVIS_EXPANDED;
+	}
+
+	// Returns the last visible item within the subtree rooted at item.
+	HTREEITEM getLastVisibleTreeItemInSubtree(HTREEITEM item) {
+		while (this->isTreeItemExpanded(item)) {
+			HTREEITEM child = TreeView_GetChild(this->paramTree, item);
+			if (!child) {
+				break;
+			}
+			for (
+				HTREEITEM next = TreeView_GetNextSibling(this->paramTree, child);
+				next;
+				child = next, next = TreeView_GetNextSibling(this->paramTree, next)
+			);
+			item = child;
+		}
+		return item;
+	}
+
+	// Returns the first visible tree item after item in depth-first order, or
+	// nullptr if there is none.
+	HTREEITEM getNextVisibleTreeItem(HTREEITEM item) {
+		// If the item is expanded, the next visible item is its first child.
+		if (this->isTreeItemExpanded(item)) {
+			HTREEITEM child = TreeView_GetChild(this->paramTree, item);
+			if (child) {
+				return child;
+			}
+		}
+		// Otherwise, use the next sibling. If there is none, walk up through
+		// ancestors and use their next siblings.
+		for (
+			HTREEITEM cur = item;
+			cur;
+			cur = TreeView_GetParent(this->paramTree, cur)
+		) {
+			HTREEITEM sibling = TreeView_GetNextSibling(this->paramTree, cur);
+			if (sibling) {
+				return sibling;
+			}
+		}
+		return nullptr;
+	}
+
+	// Returns the first visible tree item before item in depth-first order, or
+	// nullptr if there is none.
+	HTREEITEM getPrevVisibleTreeItem(HTREEITEM item) {
+		// SWELL lacks TreeView_GetPrevSibling, so find the previous sibling by
+		// iterating the parent's children (or the roots) from the start.
+		HTREEITEM parent = TreeView_GetParent(this->paramTree, item);
+		HTREEITEM first;
+		if (parent) {
+			first = TreeView_GetChild(this->paramTree, parent);
+		} else {
+			first = TreeView_GetRoot(this->paramTree);
+		}
+		HTREEITEM prev = nullptr;
+		for (
+			HTREEITEM cur = first;
+			cur && cur != item;
+			cur = TreeView_GetNextSibling(this->paramTree, cur)
+		) {
+			prev = cur;
+		}
+		if (!prev) {
+			// There is nothing before item at this level, so the previous
+			// visible item is its parent (or nothing if item is the first root).
+			return parent;
+		}
+		// The previous visible item is the last visible item in prev's subtree.
+		return this->getLastVisibleTreeItemInSubtree(prev);
+	}
+
 	void onParamChange() {
 		HTREEITEM item = TreeView_GetSelection(this->paramTree);
 		if (!item) {
@@ -712,6 +792,31 @@ class ParamsDialog {
 			return -1; // Pass to our window.
 		}
 		const bool alt = GetAsyncKeyState(VK_MENU) & 0x8000;
+		if (msg->hwnd == dialog->paramTree && !control && !shift && !alt &&
+				(msg->wParam == VK_PRIOR || msg->wParam == VK_NEXT)) {
+			// The native TreeView moves by the number of visible rows, which can
+			// be as few as one or two with larger fonts or high DPI scaling.
+			// Instead, move by a fixed number of visible items.
+			constexpr int pageItems = 5;
+			HTREEITEM item = TreeView_GetSelection(dialog->paramTree);
+			if (item) {
+				HTREEITEM newItem = item;
+				for (int i = 0; i < pageItems; ++i) {
+					HTREEITEM next = msg->wParam == VK_PRIOR ?
+						dialog->getPrevVisibleTreeItem(newItem) :
+						dialog->getNextVisibleTreeItem(newItem);
+					if (!next) {
+						break;
+					}
+					newItem = next;
+				}
+				if (newItem != item) {
+					TreeView_SelectItem(dialog->paramTree, newItem);
+					TreeView_EnsureVisible(dialog->paramTree, newItem);
+				}
+			}
+			return 1; // Eat the keystroke.
+		}
 		if (msg->hwnd == dialog->paramTree ||
 				isClassName(GetFocus(), "Edit")) {
 			// In text boxes and the parameter tree, we only allow specific keys through to
